@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgriCrop geospatial plant disease and soil moisture intelligence dashboard for smallholder farms.">
+  <title>AgriCrop Intelligence Network</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🌾</span>
+      <div>
+        <p class="eyebrow">Smallholder Farm Intelligence</p>
+        <h1>AgriCrop Network</h1>
+      </div>
+    </div>
+    <p class="tagline">Detect fungal crop infections early and monitor soil moisture evaporation across your region.</p>
+  </header>
+
+  <main id="main-content" class="dashboard">
+    <section class="panel stats-panel" aria-labelledby="stats-heading">
+      <h2 id="stats-heading">Regional Overview</h2>
+      <div class="stats-grid">
+        <article class="stat-card">
+          <p class="stat-label">Active Outbreaks</p>
+          <p class="stat-value" id="stat-outbreaks">—</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Monitored Fields</p>
+          <p class="stat-value" id="stat-fields">—</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Dominant Threat</p>
+          <p class="stat-value stat-value-sm" id="stat-threat">—</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Moisture Risk</p>
+          <p class="stat-value stat-value-sm" id="stat-moisture">—</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel map-panel" aria-labelledby="map-heading">
+      <div class="panel-header">
+        <h2 id="map-heading">Outbreak Map</h2>
+        <p class="panel-subtitle">Dynamic markers highlight active crop illness zones. Pan the map to refresh regional trends.</p>
+      </div>
+      <div id="outbreak-map" role="application" aria-label="Interactive outbreak map"></div>
+      <ul class="legend" aria-label="Outbreak severity legend">
+        <li><span class="legend-dot severity-critical"></span> Critical</li>
+        <li><span class="legend-dot severity-high"></span> High</li>
+        <li><span class="legend-dot severity-moderate"></span> Moderate</li>
+        <li><span class="legend-dot severity-low"></span> Low</li>
+      </ul>
+    </section>
+
+    <aside class="panel side-panel">
+      <section aria-labelledby="trends-heading">
+        <h2 id="trends-heading">Regional Disease Trends</h2>
+        <ol id="trend-list" class="trend-list"></ol>
+      </section>
+
+      <section aria-labelledby="disease-heading">
+        <h2 id="disease-heading">Leaf Disease Scan</h2>
+        <form id="disease-form" class="stack-form">
+          <label for="disease-image">Upload crop leaf image</label>
+          <input id="disease-image" name="image" type="file" accept="image/*" required>
+
+          <label for="disease-field">Link to field (optional)</label>
+          <select id="disease-field" name="field_id">
+            <option value="">No linked field</option>
+          </select>
+
+          <button type="submit">Run MobileNet Analysis</button>
+        </form>
+        <output id="disease-result" class="result-box" for="disease-form"></output>
+      </section>
+
+      <section aria-labelledby="moisture-heading">
+        <h2 id="moisture-heading">Soil Moisture Evaporation</h2>
+        <form id="moisture-form" class="stack-form">
+          <label for="temperature">Temperature (°C)</label>
+          <input id="temperature" name="temperature_c" type="number" step="0.1" value="29" required>
+
+          <label for="humidity">Humidity (%)</label>
+          <input id="humidity" name="humidity_pct" type="number" step="0.1" value="52" required>
+
+          <label for="wind">Wind speed (m/s)</label>
+          <input id="wind" name="wind_speed_ms" type="number" step="0.1" value="3.2" required>
+
+          <label for="solar">Solar radiation (W/m²)</label>
+          <input id="solar" name="solar_radiation_wm2" type="number" step="1" value="640" required>
+
+          <label for="depth">Soil depth (cm)</label>
+          <input id="depth" name="soil_depth_cm" type="number" step="0.1" value="20" required>
+
+          <label for="rain">Days since rain</label>
+          <input id="rain" name="days_since_rain" type="number" step="0.1" value="5" required>
+
+          <button type="submit">Predict Evaporation</button>
+        </form>
+        <output id="moisture-result" class="result-box" for="moisture-form"></output>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>AgriCrop combines MobileNet disease classification, sequential moisture regression, and MongoDB 2dsphere geospatial indexing.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/dashboard.js" type="module"></script>
+</body>
+</html>

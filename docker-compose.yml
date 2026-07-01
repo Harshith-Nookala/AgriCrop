@@ -1,0 +1,11 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: agricrop-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - agricrop_mongo_data:/data/db
+
+volumes:
+  agricrop_mongo_data:
